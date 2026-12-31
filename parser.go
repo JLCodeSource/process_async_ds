@@ -77,12 +77,12 @@ func parseLine(line string, e *env) file {
 	e.logger.Info(fmt.Sprintf(stagingPathLog, processing, stagingPath))
 
 	dateTimeString := fileMetadata[2]
-	dateTimeInt, err := strconv.ParseInt(dateTimeString, 10, 64)
 
+	dateTimeInt, err := strconv.ParseInt(dateTimeString, 10, 64)
 	if err != nil {
 		e.logger.Warn(err)
-		loc, err := time.LoadLocation(easternTime)
 
+		loc, err := time.LoadLocation(easternTime)
 		if err != nil {
 			e.logger.Fatal(err)
 		}
