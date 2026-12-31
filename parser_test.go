@@ -130,7 +130,7 @@ func TestParseFile(t *testing.T) {
 		assert.PanicsWithValue(t, osPanicTrue, panicFunc, osPanicFalse)
 
 		gotLogMsg := hook.LastEntry().Message
-		wantLogMsg := fmt.Sprintf(testFsysDoesNotExistErr, testDoesNotExistFile)
+		wantLogMsg := fmt.Sprintf(testFsysDoesNotExistErr, "/"+testDoesNotExistFile)
 
 		assertCorrectString(t, gotLogMsg, wantLogMsg)
 	})

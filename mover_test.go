@@ -99,7 +99,7 @@ func TestMoveFile(t *testing.T) {
 			f.move()
 
 			gotLogMsg := hook.LastEntry().Message
-			wantLogMsg := fmt.Sprintf(testFsysDoesNotExistErr, dir[:len(dir)-1])
+			wantLogMsg := fmt.Sprintf(testFsysDoesNotExistErr, "/"+dir[:len(dir)-1])
 
 			assertCorrectString(t, gotLogMsg, wantLogMsg)
 		}
