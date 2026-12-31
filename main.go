@@ -153,8 +153,8 @@ func (e *env) setSourceFile(ex string, f string) {
 
 func (e *env) setDatasetID(id string) {
 	logger := e.logger
-	match, err := regexp.MatchString(regexDatasetMatch, id)
 
+	match, err := regexp.MatchString(regexDatasetMatch, id)
 	if err != nil {
 		logger.Fatal(err.Error())
 	}
@@ -292,8 +292,8 @@ func (ap *asyncProcessor) setFiles() {
 
 	for _, line := range lines {
 		newFile := parseLine(line, e)
-		newFile.fileInfo, err = afs.Stat(newFile.stagingPath)
 
+		newFile.fileInfo, err = afs.Stat(newFile.stagingPath)
 		if err != nil {
 			// Need to add testing
 			logger.Error(err)

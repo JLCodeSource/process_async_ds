@@ -571,7 +571,7 @@ func TestSetFiles(t *testing.T) {
 		assert.PanicsWithValue(t, osPanicTrue, panicFunc, osPanicFalse)
 
 		gotLogMsg := hook.LastEntry().Message
-		wantLogMsg := fmt.Sprintf(testOpenDoesNotExistErr, testDoesNotExistFile)
+		wantLogMsg := fmt.Sprintf(testOpenDoesNotExistErr, "/"+testDoesNotExistFile)
 
 		assertCorrectString(t, gotLogMsg, wantLogMsg)
 	})

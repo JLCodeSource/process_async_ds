@@ -109,8 +109,8 @@ func (f *file) getGBMetadata() string {
 	e = ap.getEnv()
 	id := f.id
 	cmd := exec.Command("/usr/bin/gbr", "file", "ls", "-i", id, "-d")
-	cmdOut, err := cmd.CombinedOutput()
 
+	cmdOut, err := cmd.CombinedOutput()
 	if err != nil {
 		f.getByIDErrLog(err)
 	}
@@ -221,8 +221,8 @@ func (f *file) verifyFileIDName(fileName string) bool {
 // Verify local FS metadata
 func (f *file) verifyStat() bool {
 	e = ap.getEnv()
-	fileInfo, err := fs.Stat(e.fsys, f.stagingPath)
 
+	fileInfo, err := fs.Stat(e.fsys, f.stagingPath)
 	if err != nil {
 		e.logger.Warn(fmt.Sprintf(fExistsFalseLog, f.smbName, f.id, f.stagingPath))
 		return false

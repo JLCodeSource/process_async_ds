@@ -1,0 +1,27 @@
+version: "2"
+
+linters:
+  enable:
+    - gocyclo
+    - gosec
+    - misspell
+    - revive
+    - unparam
+    - whitespace
+    - wsl_v5
+  settings:
+    staticcheck:
+      # The v2 defaults, minus the quick-fix suggestions (QF), which v1 did not report.
+      checks: ["all", "-ST1000", "-ST1003", "-ST1016", "-ST1020", "-ST1021", "-ST1022", "-QF*"]
+  exclusions:
+    # The exclusions v1 applied by default; v2 makes them opt-in.
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

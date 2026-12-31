@@ -111,8 +111,8 @@ func TestRootFSMap(t *testing.T) {
 	//fmt.Println(os.Executable())
 	//fmt.Println(os.Getwd())
 	fsys := os.DirFS("/")
-	_, err = fs.ReadDir(fsys, ".")
 
+	_, err = fs.ReadDir(fsys, ".")
 	if err != nil {
 		t.Fatal(err)
 	}
